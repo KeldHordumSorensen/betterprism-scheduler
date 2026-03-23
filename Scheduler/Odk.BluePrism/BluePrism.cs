@@ -119,7 +119,7 @@ namespace Odk.BluePrism
             if (!running && !includePausedQueue)
                 return 0;
 
-            return _database.Single<int>("SELECT COUNT(*) FROM BPAWorkQueueItem WHERE exception is null AND completed is null AND (deferred is null or deferred < GETUTCDATE()) AND queueid=@0", queue.Id);
+            return _database.Single<int>("SELECT COUNT(*) FROM BPAWorkQueueItem LEFT OUTER JOIN dbo.BPACaseLock ON BPAWorkQueueItem.ident = BPACaseLock.id WHERE exception is null AND completed is null AND (deferred is null or deferred < GETUTCDATE()) AND BPACaseLock.id is null AND queueid=@0", queue.Id);
         }
 
         public BPSessionStatus SessionStatus(Guid sessionId)
