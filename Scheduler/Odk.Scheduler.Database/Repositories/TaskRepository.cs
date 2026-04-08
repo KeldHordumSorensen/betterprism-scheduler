@@ -29,6 +29,7 @@ namespace Odk.Scheduler.Database.Repositories
                 Run = null,
                 Complete = null,
                 Fail = null,
+                Priority = task.Priority,
                 Created = DateTime.Now
             };
 

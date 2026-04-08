@@ -1,17 +1,36 @@
 <template>
   <div>
     <div class=" clearfix">
-    <div class="float-right">
-      <router-link :to="{ name: 'workblocks-new' }" class="btn btn-primary my-3">New workblock</router-link>
+      <div class="float-right">
+        <router-link
+          :to="{ name: 'workblocks-new' }"
+          class="btn btn-primary my-3"
+        >
+          New workblock
+        </router-link>
+      </div>
+      <h1 class="h3 mb-4 text-gray-800">
+        Workblocks
+      </h1>
     </div>
-    <h1 class="h3 mb-4 text-gray-800">Workblocks</h1>
-  </div>
-    <div class="row" >
+    <div class="row">
       <div class="col-sm-12">
-        <workblock-list title="Run blocks" v-bind:workblocks="run"></workblock-list>
-        <workblock-list title="Launch blocks" v-bind:workblocks="launch"></workblock-list>
-        <workblock-list title="Completion blocks" v-bind:workblocks="complete"></workblock-list>
-        <workblock-list title="Failing blocks" v-bind:workblocks="fail"></workblock-list>
+        <workblock-list
+          title="Run blocks"
+          :workblocks="run"
+        />
+        <workblock-list
+          title="Launch blocks"
+          :workblocks="launch"
+        />
+        <workblock-list
+          title="Completion blocks"
+          :workblocks="complete"
+        />
+        <workblock-list
+          title="Failing blocks"
+          :workblocks="fail"
+        />
       </div>
     </div>
     <router-view />

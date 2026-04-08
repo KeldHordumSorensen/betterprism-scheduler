@@ -1,21 +1,27 @@
 <template>
-  <dl v-if="items.length > 0" class="row">
-    <template v-for="output in items">
-      <dt class="col-3" v-bind:key="output.Name">{{ output.Name }}:</dt>
-      <dd class="col-9" v-bind:key="output.Name + 'dd'">
+  <dl
+    v-if="items.length > 0"
+    class="row"
+  >
+    <div v-for="output in items" :key="output.Name">
+      <dt class="col-3">
+        {{ output.Name }}:
+      </dt>
+      <dd class="col-9">
         <div v-if="output.Type == 'collection'">
-          <a href="#"
+          <a
+            href="#"
             @click="
               showLog(logId, output.Name);
               $event.preventDefault();
-            ">{{ output.Value }}</a
-          >
+            "
+          >{{ output.Value }}</a>
         </div>
         <div v-if="output.Type != 'collection'">
           {{ output.Value }}
         </div>
       </dd>
-    </template>
+    </div>
   </dl>
 </template>
 <script>

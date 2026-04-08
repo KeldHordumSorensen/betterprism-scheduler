@@ -2,14 +2,43 @@
   <div>
     <div class="float-right">
       <form class="form-inline">
-        <input type="text" class="form-control mr-sm-2" placeholder="Search..." v-model="filter" /> <router-link :to="{ name: 'tasks-new' }" class="btn btn-primary">New task</router-link>
+        <input
+          type="text"
+          class="form-control mr-sm-2"
+          placeholder="Search..."
+          v-model="filter"
+        > <router-link
+          :to="{ name: 'tasks-new' }"
+          class="btn btn-primary"
+        >
+          New task
+        </router-link>
       </form>
     </div>
-    <h1 class="h3 mb-4 text-gray-800">Tasks</h1>
-    <task-list title="Cron" :tasks="cron" :filter="filter"></task-list>
-    <task-list title="Queue" :tasks="queue" :filter="filter"></task-list>
-    <task-list title="At" :tasks="at" :filter="filter"></task-list>
-    <task-list title="No trigger" :tasks="notrigger" :filter="filter" v-if="notrigger.length > 0"></task-list>
+    <h1 class="h3 mb-4 text-gray-800">
+      Tasks
+    </h1>
+    <task-list
+      title="Cron"
+      :tasks="cron"
+      :filter="filter"
+    />
+    <task-list
+      title="Queue"
+      :tasks="queue"
+      :filter="filter"
+    />
+    <task-list
+      title="At"
+      :tasks="at"
+      :filter="filter"
+    />
+    <task-list
+      title="No trigger"
+      :tasks="notrigger"
+      :filter="filter"
+      v-if="notrigger.length > 0"
+    />
   </div>
 </template>
 <script>

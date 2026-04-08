@@ -1,11 +1,15 @@
 <template>
   <div>
-    <h1 class="h3 mb-4 text-gray-800">History</h1>
+    <h1 class="h3 mb-4 text-gray-800">
+      History
+    </h1>
     <div class="row">
       <div class="col-sm-12">
         <div class="card mb-4">
           <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
-            <h6 class="m-0 font-weight-bold text-primary">Sessions</h6>
+            <h6 class="m-0 font-weight-bold text-primary">
+              Sessions
+            </h6>
           </div>
           <div class="card-body">
             <table class="table table-sm thead-dark table-striped">
@@ -20,13 +24,17 @@
                 </tr>
               </thead>
               <tbody>
-                <tr v-for="item in sessions" v-bind:key="item.Id" v-bind:class="{ 'table-danger': item.State== 6, 'table-warning': item.State == 5 }">
-                    <td>{{tasks[item.TaskId]}}</td>
-                    <td>{{status[item.State]}}</td>
-                    <td>{{processes[item.Run]}}</td>
-                    <td>{{item.Created | shortdate}}</td>
-                    <td>{{item.Dispatched | shortdate}}</td>
-                    <td>{{item.Closed | shortdate}}</td>
+                <tr
+                  v-for="item in sessions"
+                  :key="item.Id"
+                  :class="{ 'table-danger': item.State== 6, 'table-warning': item.State == 5 }"
+                >
+                  <td>{{ tasks[item.TaskId] }}</td>
+                  <td>{{ status[item.State] }}</td>
+                  <td>{{ processes[item.Run] }}</td>
+                  <td>{{ item.Created | shortdate }}</td>
+                  <td>{{ item.Dispatched | shortdate }}</td>
+                  <td>{{ item.Closed | shortdate }}</td>
                 </tr>
               </tbody>
             </table>

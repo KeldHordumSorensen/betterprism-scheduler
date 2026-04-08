@@ -14,7 +14,7 @@ import { faFileLines, faTachometerAlt, faCog, faHistory, faChartLine, faBackward
 library.add([faChessKnight, faFileLines, faTachometerAlt, faCog, faHistory, faChartLine, faBackward, faBackwardFast, faForward, faForwardFast, faEdit, faCaretLeft, faCaretRight, faCircle, faPause, faDisplay, faCaretDown, faCheck]);
 
 /* add font awesome icon component */
-Vue.component('font-awesome-icon', FontAwesomeIcon);
+Vue.component('FontAwesomeIcon', FontAwesomeIcon);
 Vue.config.productionTip = false
 
 Vue.filter('shortdate', function (date) {

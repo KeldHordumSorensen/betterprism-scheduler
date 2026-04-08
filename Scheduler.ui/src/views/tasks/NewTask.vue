@@ -1,6 +1,8 @@
 <template>
   <div>
-    <h1 class="h3 mb-4 text-gray-800">New task</h1>
+    <h1 class="h3 mb-4 text-gray-800">
+      New task
+    </h1>
     <div class="row">
       <div class="col-sm-12">
         <div class="card">
@@ -16,10 +18,20 @@
                   v-model="name"
                   required="required"
                   tabindex="0"
-                />
+                >
               </div>
-              <input type="submit" class="btn btn-primary" value="Save" v-on:click="submit($event)" /> &nbsp;
-              <router-link :to="{ name: 'tasks-overview' }" class="btn btn-secondary">Cancel</router-link>
+              <input
+                type="submit"
+                class="btn btn-primary"
+                value="Save"
+                @click="submit($event)"
+              > &nbsp;
+              <router-link
+                :to="{ name: 'tasks-overview' }"
+                class="btn btn-secondary"
+              >
+                Cancel
+              </router-link>
             </form>
           </div>
         </div>
@@ -45,10 +57,12 @@ export default {
       var obj = {
         Id: "00000000-0000-0000-0000-000000000000",
         Name: this.name,
+        Comment: "",
+        Priority: 0,
         Trigger: 0,
         TriggerName: null,
         Cron: null,
-        WorkQueue: null,
+        Workqueue: null,
         ScaleLimit: 1,
         ScaleThreshold: 1
       };

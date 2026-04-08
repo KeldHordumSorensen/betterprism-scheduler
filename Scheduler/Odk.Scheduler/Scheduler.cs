@@ -151,7 +151,12 @@ namespace Odk.Scheduler
         private void UpdateStatus()
         {
             //Update status
-            var sessions = sessionRepository.ActiveSessions();
+            var sessions = sessionRepository
+                .ActiveSessions()
+                .OrderByDescending(s => s.Priority)   // High → Low
+                .ThenBy(s => s.Created)               // FIFO within same priority
+                .ToList();
+
             var now = DateTime.Now;
 
             foreach (var session in sessions)
@@ -161,15 +166,7 @@ namespace Odk.Scheduler
 
                 switch (session.State)
                 {
-                    case SessionState.Ready:
-                        if (!_bluePrism.HasAvailableResources())
-                            continue;
-
-                        session.NextState();
-                        var resource = _bluePrism.AllocateResource();
-                        session.AllocatedResource = resource.Id;
-                        session.Dispatched = DateTime.Now;
-                        sessionRepository.Save(session);
+                    case SessionState.Ready: // nothing to do until we can dispatch
                         break;
 
                     case SessionState.Launching:
@@ -243,6 +240,34 @@ namespace Odk.Scheduler
                     session.BPSessionId = _bluePrism.LaunchSession(process, resource, session.ParametersForState());
                     sessionRepository.Save(session);
                 }
+            } 
+            AllocateReadySessions(); //All status has been updated, now we can allocate any ready sessions that are waiting for a resource
+        }
+        private void AllocateReadySessions()
+        {
+            // While resources exist, allocate them deterministically
+            while (_bluePrism.HasAvailableResources())
+            {
+                var nextSession = sessionRepository
+                    .ActiveSessions()
+                    .Where(s =>
+                        s.State == SessionState.Ready &&
+                        !s.AllocatedResource.HasValue &&
+                        s.DelayStateTransition <= DateTime.Now)
+                    .OrderByDescending(s => s.Priority)   // priority first
+                    .ThenBy(s => s.Created)                // FIFO
+                    .FirstOrDefault();
+
+                if (nextSession == null)
+                    break; // no eligible sessions
+
+                nextSession.NextState();
+
+                var resource = _bluePrism.AllocateResource();
+                nextSession.AllocatedResource = resource.Id;
+                nextSession.Dispatched = DateTime.Now;
+
+                sessionRepository.Save(nextSession);
             }
         }
 
@@ -321,13 +346,8 @@ namespace Odk.Scheduler
                 if (slaves >= task.ScaleLimit - 1) //The master task counts as an instance as well.
                     continue;
 
-                var slaveSession = AddTaskToSession(task, false);
-
-                slaveSession.NextState();
-                var resource = _bluePrism.AllocateResource();
-                slaveSession.AllocatedResource = resource.Id;
-                slaveSession.Dispatched = DateTime.Now;
-                sessionRepository.Save(slaveSession);
+                var slaveSession = AddTaskToSession(task, false);              
+                sessionRepository.Save(slaveSession); // resources are not allocated until the dispatch loop
             }
         }
 

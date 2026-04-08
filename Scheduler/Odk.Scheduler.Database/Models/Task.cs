@@ -20,5 +20,8 @@ namespace Odk.Scheduler.Database.Models
         public Guid? Fail { get; set; }
         public DateTime? LastTriggered { get; set; }
         public bool Deleted { get; set; }
+        public TaskPriority Priority { get; set; } 
+        public string Comment { get; set; }
+
     }
 }

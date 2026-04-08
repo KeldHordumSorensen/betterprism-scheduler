@@ -1,66 +1,86 @@
 <template>
   <div class="row">
-    <ul class="pagination col-8" v-if="totalPages > 0">
+    <ul
+      class="pagination col-8"
+      v-if="totalPages > 0"
+    >
       <li
         class="paginate_button page-item"
-        v-bind:class="{ disabled: currentPage == 1 }"
-      >
-        <a href="#" v-on:click="changePage(1, $event)" class="page-link">
-          <font-awesome-icon icon="fas fa-backward-fast"/>
-        </a>
-      </li>
-      <li
-        class="paginate_button page-item"
-        v-bind:class="{ disabled: currentPage == 1 }"
+        :class="{ disabled: currentPage == 1 }"
       >
         <a
           href="#"
-          v-on:click="changePage(currentPage - 1, $event)"
+          @click="changePage(1, $event)"
           class="page-link"
-          ><font-awesome-icon icon="fas fa-backward"/>
+        >
+          <font-awesome-icon icon="fas fa-backward-fast" />
         </a>
       </li>
-      <li class="paginate_button disabled" v-if="start > 1">
+      <li
+        class="paginate_button page-item"
+        :class="{ disabled: currentPage == 1 }"
+      >
+        <a
+          href="#"
+          @click="changePage(currentPage - 1, $event)"
+          class="page-link"
+        ><font-awesome-icon icon="fas fa-backward" />
+        </a>
+      </li>
+      <li
+        class="paginate_button disabled"
+        v-if="start > 1"
+      >
         <a class="page-link">...</a>
       </li>
       <li
         class="paginate_button page-item"
         v-for="n in pages"
-        v-bind:key="n"
-        v-bind:class="{ active: n == currentPage }"
+        :key="n"
+        :class="{ active: n == currentPage }"
       >
-        <a href="#" v-on:click="changePage(n, $event)" class="page-link">{{
+        <a
+          href="#"
+          @click="changePage(n, $event)"
+          class="page-link"
+        >{{
           n
         }}</a>
       </li>
-      <li class="paginate_button disabled" v-if="stop < totalPages">
+      <li
+        class="paginate_button disabled"
+        v-if="stop < totalPages"
+      >
         <a class="page-link">...</a>
       </li>
       <li
         class="paginate_button page-item"
-        v-bind:class="{ disabled: currentPage == totalPages }"
+        :class="{ disabled: currentPage == totalPages }"
       >
         <a
           href="#"
-          v-on:click="changePage(currentPage + 1, $event)"
+          @click="changePage(currentPage + 1, $event)"
           class="page-link"
-          ><font-awesome-icon icon="fas fa-forward"/>
+        ><font-awesome-icon icon="fas fa-forward" />
         </a>
       </li>
       <li
         class="paginate_button page-item"
-        v-bind:class="{ disabled: currentPage == totalPages }"
+        :class="{ disabled: currentPage == totalPages }"
       >
         <a
           href="#"
-          v-on:click="changePage(totalPages, $event)"
+          @click="changePage(totalPages, $event)"
           class="page-link"
-          ><font-awesome-icon icon="fas fa-forward-fast"/>
+        ><font-awesome-icon icon="fas fa-forward-fast" />
         </a>
       </li>
     </ul>
     <div class="col-4">
-      <form class="form" v-on:submit="changePage(parseInt(gotoPage),$event)">
+      <form
+        class="form"
+        @submit="changePage(parseInt(gotoPage),$event)"
+      >
         <div class="row">
           <div class="col-4">
             <input
@@ -69,7 +89,7 @@
               v-model="gotoPage"
               class="form-control"
               placeholder="#"                
-            />
+            >
           </div>
           <div class="col-auto">
             <span class="form-text">/ {{ totalPages }}</span>
@@ -77,7 +97,7 @@
         </div>
       </form>
     </div>
-</div>
+  </div>
 </template>
 <script>
 export default {

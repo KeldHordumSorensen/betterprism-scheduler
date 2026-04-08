@@ -1,16 +1,29 @@
 <template>
   <div class="d-none d-sm-inline-block form-inline ml-auto ml-md-3 my-2 my-md-0 mw-100">
     <div class="input-group">
-      <select class="form-control" v-model="selectedTask">
-        <option value>Schedule now</option>
-        <option v-for="item in tasks" v-bind:key="item.TaskId" v-bind:value="item.TaskId">{{item.Name}}</option>
+      <select
+        class="form-control"
+        v-model="selectedTask"
+      >
+        <option value>
+          Schedule now
+        </option>
+        <option
+          v-for="item in tasks"
+          :key="item.TaskId"
+          :value="item.TaskId"
+        >
+          {{ item.Name }}
+        </option>
       </select>
       <div class="input-group-append">
         <button
           class="btn btn-sm btn-primary"
-          v-bind:disabled="selectedTask == ''"
-          v-on:click="submit($event)"
-        >+</button>
+          :disabled="selectedTask == ''"
+          @click="submit($event)"
+        >
+          +
+        </button>
       </div>
     </div>
   </div>

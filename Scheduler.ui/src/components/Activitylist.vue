@@ -1,41 +1,49 @@
 <template>
-        <div class="card mb-4">
-          <div class="card-header d-flex flex-row ">
-            <h6 class="m-0 font-weight-bold text-primary">Activity</h6>
-          </div>
-          <div class="card-body">
-            <table class="table table-sm table-striped table-bordered">
-              <thead>
-                <tr>
-                  <th>Resource</th>
-                  <th>Task</th>
-                  <th>Status</th>
-                  <th>Process</th>
-                  <th>Master / stop</th>
-                  <th>Dispatched</th>
-                  <th>Delay</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr v-for="item in dashboard" v-bind:key="item.Id">
-                  <td>
-                    <span v-if="item.Name !== ''">
-                      <font-awesome-icon icon="fas fa-circle" v-bind:class="{ 'text-danger': item.DisplayStatus == 'Offline', 'text-success': item.DisplayStatus == 'Working','text-secondary': item.DisplayStatus == 'Logged Out','text-info': item.DisplayStatus == 'Idle' }" />  {{item.Name}}
-                    </span>
-                  </td>
-                  <td>{{item.TaskName}}</td>
-                  <td>{{item.SessionState}}</td>
-                  <td>{{item.ProcessName}}</td>
-                  <td>
-                    <span v-if="item.TaskName !==''">{{item.Master ? 'Master' : 'Slave'}} {{item.StopRequested ? '(stop)' : ''}}</span>
-                  </td>
-                  <td>{{item.Dispatched | shortdate}}</td>
-                  <td>{{item.DelayUntil | humanize}}</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
+  <div class="card mb-4">
+    <div class="card-header d-flex flex-row ">
+      <h6 class="m-0 font-weight-bold text-primary">
+        Activity
+      </h6>
+    </div>
+    <div class="card-body">
+      <table class="table table-sm table-striped table-bordered">
+        <thead>
+          <tr>
+            <th>Resource</th>
+            <th>Task</th>
+            <th>Status</th>
+            <th>Process</th>
+            <th>Master / stop</th>
+            <th>Dispatched</th>
+            <th>Delay</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr
+            v-for="item in dashboard"
+            :key="item.Id"
+          >
+            <td>
+              <span v-if="item.Name !== ''">
+                <font-awesome-icon
+                  icon="fas fa-circle"
+                  :class="{ 'text-danger': item.DisplayStatus == 'Offline', 'text-success': item.DisplayStatus == 'Working','text-secondary': item.DisplayStatus == 'Logged Out','text-info': item.DisplayStatus == 'Idle' }"
+                />  {{ item.Name }}
+              </span>
+            </td>
+            <td>{{ item.TaskName }}</td>
+            <td>{{ item.SessionState }}</td>
+            <td>{{ item.ProcessName }}</td>
+            <td>
+              <span v-if="item.TaskName !==''">{{ item.Master ? 'Master' : 'Slave' }} {{ item.StopRequested ? '(stop)' : '' }}</span>
+            </td>
+            <td>{{ item.Dispatched | shortdate }}</td>
+            <td>{{ item.DelayUntil | humanize }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
 </template>
 <script>
 import schedulerservice from "@/schedulerservice";

@@ -2,12 +2,14 @@
   <div>
     <div class="card">
       <div class="card-header">
-        <h6 class="m-0 font-weight-bold text-primary">Log</h6>
+        <h6 class="m-0 font-weight-bold text-primary">
+          Log
+        </h6>
       </div>
       <div class="card-body">
         <session-log-list
-          v-bind:id="this.id"
-          v-bind:page="parseInt(this.page)"
+          :id="this.id"
+          :page="parseInt(this.page)"
         />
       </div>
     </div>

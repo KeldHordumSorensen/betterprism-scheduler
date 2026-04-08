@@ -6,20 +6,35 @@
       scrollable
       :title="parameter"
     >
-      <div class="text-center" v-if="loading">
-        <b-spinner label="Spinning"></b-spinner>
+      <div
+        class="text-center"
+        v-if="loading"
+      >
+        <b-spinner label="Spinning" />
       </div>
-      <table class="table table-bordered table-striped" v-if="!loading">
+      <table
+        class="table table-bordered table-striped"
+        v-if="!loading"
+      >
         <thead>
           <tr>
-            <th v-for="(field, index) in fields" v-bind:key="index">
+            <th
+              v-for="(field, index) in fields"
+              :key="index"
+            >
               {{ field }}
             </th>
           </tr>
         </thead>
         <tbody>
-          <tr v-for="(fields, idx1) in rows" v-bind:key="idx1">
-            <td v-for="(val, idx2) in fields" v-bind:key="idx2">
+          <tr
+            v-for="(fields, idx1) in rows"
+            :key="idx1"
+          >
+            <td
+              v-for="(val, idx2) in fields"
+              :key="idx2"
+            >
               {{ val }}
             </td>
           </tr>

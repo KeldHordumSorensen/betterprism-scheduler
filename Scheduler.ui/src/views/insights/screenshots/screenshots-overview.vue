@@ -5,12 +5,17 @@
       <div class="col-lg-12">
         <div class="form-group">
           <label for="search-input">Filter Sessions:</label>
-          <input type="text" class="form-control" id="search-input" v-model="searchQuery"
-            placeholder="Search for sessions" />
+          <input
+            type="text"
+            class="form-control"
+            id="search-input"
+            v-model="searchQuery"
+            placeholder="Search for sessions"
+          >
         </div>
       </div>
     </div>
-    <screenshot-session-list :filter="searchQuery"></screenshot-session-list>
+    <screenshot-session-list :filter="searchQuery" />
   </div>
 </template>
 <script>
@@ -18,7 +23,7 @@ import ScreenshotSessionList from '../../../components/ScreenshotSessionList.vue
 import screenshotService from "../../../services/screenshotservice";
 export default {
   components: { ScreenshotSessionList },
-  name: "screenshots-overview",
+  name: "ScreenshotsOverview",
   data() {
     return {
       searchQuery: "",

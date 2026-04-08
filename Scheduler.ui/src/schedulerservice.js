@@ -5,6 +5,6 @@ const schedulerservice = axios.create({
     timeout: 8000,
 });
 
-schedulerservice.baseURL = process.env.VUE_APP_SCHEDULER_API;
+schedulerservice.defaults.baseURL = "http://RpaApp01:9000/api/";
 
 export default schedulerservice;

@@ -155,6 +155,8 @@
     <Compile Include="Migrations\006_SessionParameters.cs" />
     <Compile Include="Migrations\005_WorkblockKey.cs" />
     <Compile Include="Migrations\004_Session.cs" />
+    <Compile Include="Migrations\017_TasksPriority.cs" />
+    <Compile Include="Migrations\018_SessionPriority.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>

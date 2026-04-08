@@ -1,11 +1,14 @@
 <template>
   <div id="wrapper">
     <page-sidebar />
-    <div id="content-wrapper" class="d-flex flex-column">
+    <div
+      id="content-wrapper"
+      class="d-flex flex-column"
+    >
       <div id="content">
         <page-topbar />
         <div class="container-fluid">
-          <router-view></router-view>
+          <router-view />
         </div>
       </div>
       <page-footer />

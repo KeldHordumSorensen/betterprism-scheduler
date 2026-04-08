@@ -61,6 +61,8 @@ namespace Odk.Scheduler.Controllers
             task.Fail = obj.Fail;
             task.Enabled = obj.Enabled;
             task.Workqueue = obj.Workqueue;
+            task.Priority = obj.Priority;
+            task.Comment = obj.Comment;
             taskRepository.Save(task);
 
             return task;

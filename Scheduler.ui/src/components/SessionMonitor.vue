@@ -5,11 +5,11 @@
         Incidents
         <span
           class="badge"
-          v-bind:class="{
+          :class="{
             'badge-success': incidents.length == 0,
             'badge-danger': incidents.length > 0,
           }"
-          >{{ incidents.length }}</span>
+        >{{ incidents.length }}</span>
       </h6>
     </div>
     <!--<div class="card-body" v-if="incidents.length > 0">-->
@@ -29,7 +29,7 @@
       <tbody>
         <tr
           v-for="item in incidents"
-          v-bind:key="item.Incident.SessionIncidentId"
+          :key="item.Incident.SessionIncidentId"
         >
           <td>
             <div>{{ item.Task }}</div>
@@ -41,8 +41,7 @@
             <div>
               {{ item.BPLogEntry.StageName }}
               <span v-if="item.BPLogEntry.ActionName !== null">
-                / {{ item.BPLogEntry.ActionName }}</span
-              >
+                / {{ item.BPLogEntry.ActionName }}</span>
             </div>
             {{ item.BPLogEntry.Result }}
           </td>
@@ -56,7 +55,7 @@
                 aria-haspopup="true"
                 aria-expanded="false"
               >
-                <i class="fas fa-solid fa-hammer"></i>
+                <i class="fas fa-solid fa-hammer" />
               </button>
               <div
                 class="dropdown-menu"
@@ -69,8 +68,7 @@
                     reschedule(item, 0);
                     return false;
                   "
-                  >Reschedule now</a
-                >
+                >Reschedule now</a>
                 <a
                   class="dropdown-item"
                   href="#"
@@ -78,8 +76,7 @@
                     reschedule(item, 2);
                     return false;
                   "
-                  >Reschedule +2 hours</a
-                >
+                >Reschedule +2 hours</a>
                 <a
                   class="dropdown-item"
                   href="#"
@@ -87,8 +84,7 @@
                     disable(item);
                     return false;
                   "
-                  >Disable task</a
-                >
+                >Disable task</a>
                 <a
                   class="dropdown-item"
                   href="#"
@@ -96,8 +92,7 @@
                     log(item);
                     return false;
                   "
-                  >Show log</a
-                >
+                >Show log</a>
                 <a
                   class="dropdown-item"
                   href="#"
@@ -105,8 +100,7 @@
                     dismiss(item);
                     return false;
                   "
-                  >Dismiss</a
-                >
+                >Dismiss</a>
                 <a
                   class="dropdown-item"
                   href="#"
@@ -114,8 +108,7 @@
                     dismissSimilar(item);
                     return false;
                   "
-                  >Dismiss similar</a
-                >
+                >Dismiss similar</a>
               </div>
             </div>
           </td>

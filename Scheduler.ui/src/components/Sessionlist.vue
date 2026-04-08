@@ -1,7 +1,9 @@
 <template>
   <div class="card mb-4">
     <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
-      <h6 class="m-0 font-weight-bold text-primary">BP Sessions</h6>
+      <h6 class="m-0 font-weight-bold text-primary">
+        BP Sessions
+      </h6>
     </div>
     <div class="card-body">
       <table class="table table-sm table-striped table-bordered">
@@ -18,17 +20,17 @@
         </thead>
         <tbody>
           <tr
-            v-bind:class="{ 'table-danger': item.SessionStatusName== 'Terminated', 'table-warning': item.SessionStatusName== 'Warning' }"
+            :class="{ 'table-danger': item.SessionStatusName== 'Terminated', 'table-warning': item.SessionStatusName== 'Warning' }"
             v-for="item in sessions"
-            v-bind:key="item.Id"
+            :key="item.Id"
           >
-            <td>{{item.SessionNumber}}</td>
-            <td>{{item.ProcessName}}</td>
-            <td>{{item.Resource}}</td>
-            <td>{{item.User}}</td>
-            <td>{{item.SessionStatusName}}</td>
-            <td>{{item.Start | shortdate}}</td>
-            <td>{{item.End | shortdate}}</td>
+            <td>{{ item.SessionNumber }}</td>
+            <td>{{ item.ProcessName }}</td>
+            <td>{{ item.Resource }}</td>
+            <td>{{ item.User }}</td>
+            <td>{{ item.SessionStatusName }}</td>
+            <td>{{ item.Start | shortdate }}</td>
+            <td>{{ item.End | shortdate }}</td>
           </tr>
         </tbody>
       </table>

@@ -4,7 +4,7 @@
       v-if="currentPage"
       :current-page="currentPage.CurrentPage"
       :total-pages="currentPage.TotalPages"
-      v-on:change-page="setPage($event)"
+      @change-page="setPage($event)"
     />
     <table
       class="table table-bordered table-responsive table-hover"
@@ -12,21 +12,32 @@
     >
       <thead>
         <tr>
-          <th class="col-sm-2">Page</th>
-          <th class="col-sm-2">Stage</th>
-          <th class="col-sm-4">In</th>
-          <th class="col-sm-4">Out</th>
+          <th class="col-sm-2">
+            Page
+          </th>
+          <th class="col-sm-2">
+            Stage
+          </th>
+          <th class="col-sm-4">
+            In
+          </th>
+          <th class="col-sm-4">
+            Out
+          </th>
         </tr>
       </thead>
       <tbody>
-        <tr v-for="item in currentPage.Items" v-bind:key="item.LogId">
+        <tr
+          v-for="item in currentPage.Items"
+          :key="item.LogId"
+        >
           <td>{{ item.PageName }}</td>
           <td>{{ item.StageName }}</td>
           <td>
             <parameter-list
               :items="item.Inputs"
               :log-id="item.LogId"
-              v-on:showLog="showLog($event, 'input')"
+              @showLog="showLog($event, 'input')"
               v-if="item.Inputs.length > 0"
             />
           </td>
@@ -35,7 +46,7 @@
             <parameter-list
               :items="item.Outputs"
               :log-id="item.LogId"
-              v-on:showLog="showLog($event, 'output')"
+              @showLog="showLog($event, 'output')"
               v-if="item.Outputs.length > 0"
             />
           </td>
@@ -46,13 +57,13 @@
       :log-id="shownLogId"
       :parameter="parameterName"
       :direction="direction"
-      v-on:modalClose="shownLogId = 0"
+      @modalClose="shownLogId = 0"
     />
     <simple-pager
       v-if="currentPage"
       :current-page="currentPage.CurrentPage"
       :total-pages="currentPage.TotalPages"
-      v-on:change-page="setPage($event)"
+      @change-page="setPage($event)"
     />
   </div>
 </template>

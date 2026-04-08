@@ -1,6 +1,8 @@
 <template>
   <div>
-    <h1 class="h3 mb-4 text-gray-800">Edit '{{ workblock.Name }}'</h1>
+    <h1 class="h3 mb-4 text-gray-800">
+      Edit '{{ workblock.Name }}'
+    </h1>
     <div class="row">
       <div class="col-sm-12">
         <div class="card">
@@ -15,7 +17,7 @@
                   placeholder="Name"
                   v-model="workblock.Name"
                   required="required"
-                />
+                >
               </div>
               <div class="form-group">
                 <label for="pname">Process</label>
@@ -27,7 +29,7 @@
                   v-model="workblock.ProcessName"
                   required="required"
                   readonly
-                />
+                >
               </div>
               <div class="form-group">
                 <label for="intention">Intention</label>
@@ -39,7 +41,7 @@
                   v-model="intention"
                   required="required"
                   readonly
-                />
+                >
               </div>
               <div class="form-group">
                 <label for="parameters">Parameters</label>
@@ -49,7 +51,7 @@
                   id="parameters"
                   placeholder="Parameters"
                   v-model="workblock.Parameters"
-                />
+                >
               </div>
               <div class="form-group">
                 <label for="pcd">Post completion delay (PCD)</label>
@@ -59,7 +61,7 @@
                   id="pcd"
                   placeholder="PCD in seconds"
                   v-model="workblock.PostCompletionDelay"
-                />
+                >
               </div>
               <div class="row">
                 <div class="col-8">
@@ -67,23 +69,24 @@
                     type="submit"
                     class="btn btn-primary"
                     value="Save"
-                    v-on:click="submit($event)"
-                  />
+                    @click="submit($event)"
+                  >
                   &nbsp;
                   <router-link
                     :to="{ name: 'workblocks-overview' }"
                     class="btn btn-secondary"
-                    >Cancel</router-link
                   >
+                    Cancel
+                  </router-link>
                 </div>
                 <div class="col-4 text-right">
                   <button
                     class="btn btn-danger"
-                    v-on:click="
+                    @click="
                       $event.preventDefault();
                       deleteWorkblock();
                     "
-                    v-bind:disabled="inUse"
+                    :disabled="inUse"
                   >
                     Delete
                   </button>

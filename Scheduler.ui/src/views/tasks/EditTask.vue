@@ -1,6 +1,8 @@
 <template>
   <div>
-    <h1 class="h3 mb-4 text-gray-800">Edit '{{ task.Name }}'</h1>
+    <h1 class="h3 mb-4 text-gray-800">
+      Edit '{{ task.Name }}'
+    </h1>
     <div class="row">
       <div class="col-sm-12">
         <div class="card">
@@ -15,7 +17,7 @@
                   placeholder="Task name"
                   v-model="task.Name"
                   required="required"
-                />
+                >
               </div>
               <div class="form-group">
                 <div class="form-check">
@@ -24,11 +26,41 @@
                     type="checkbox"
                     id="enabled"
                     v-model="task.Enabled"
-                  />
-                  <label class="form-check-label" for="enabled">
+                  >
+                  <label
+                    class="form-check-label"
+                    for="enabled"
+                  >
                     Enabled
                   </label>
                 </div>
+              </div>
+              <div class="form-group">
+                <label for="comment">Comment</label>
+                <textarea
+                  class="form-control"
+                  id="comment"
+                  v-model="task.Comment"
+                  placeholder="Optional comment"
+                />
+              </div>
+              <div class="form-group">
+                <label for="priority">Priority</label>
+                <select
+                  class="form-control"
+                  id="priority"
+                  v-model.number="task.Priority"
+                >
+                  <option :value="0">
+                    Low
+                  </option>
+                  <option :value="1">
+                    Medium
+                  </option>
+                  <option :value="2">
+                    High
+                  </option>
+                </select>
               </div>
               <div class="form-group">
                 <label for="triggerSelect">Select trigger</label>
@@ -39,73 +71,79 @@
                 >
                   <option
                     v-for="option in trigger_options"
-                    v-bind:key="option.value"
-                    v-bind:value="parseInt(option.value)"
+                    :key="option.value"
+                    :value="parseInt(option.value)"
                   >
                     {{ option.text }}
                   </option>
                 </select>
               </div>
               <!-- Cron group -->
-              <div class="form-group" v-if="task.Trigger == 1">
+              <div
+                class="form-group"
+                v-if="task.Trigger == 1"
+              >
                 <label for="cron">Cron pattern</label>
                 <input
                   type="text"
                   id="cron"
                   v-model="task.Cron"
                   class="form-control"
-                />
+                >
                 <div class="py-1">
                   <button
                     type="button"
                     class="btn btn-light btn-sm"
-                    v-on:click="cronHelp('0 * * * *', $event)"
+                    @click="cronHelp('0 * * * *', $event)"
                   >
                     Hourly
                   </button>
                   <button
                     type="button"
                     class="btn btn-light btn-sm"
-                    v-on:click="cronHelp('0 12 * * *', $event)"
+                    @click="cronHelp('0 12 * * *', $event)"
                   >
                     Daily
                   </button>
                   <button
                     type="button"
                     class="btn btn-light btn-sm"
-                    v-on:click="cronHelp('0 12 * * 1', $event)"
+                    @click="cronHelp('0 12 * * 1', $event)"
                   >
                     Weekly
                   </button>
                   <button
                     type="button"
                     class="btn btn-light btn-sm"
-                    v-on:click="cronHelp('0 12 1 * *', $event)"
+                    @click="cronHelp('0 12 1 * *', $event)"
                   >
                     Monthly
                   </button>
                   <button
                     type="button"
                     class="btn btn-light btn-sm"
-                    v-on:click="cronHelp('0 12 1 1 *', $event)"
+                    @click="cronHelp('0 12 1 1 *', $event)"
                   >
                     Yearly
                   </button>
                 </div>
               </div>
               <!-- At dates -->
-              <div class="form-group" v-if="task.Trigger == 2">
+              <div
+                class="form-group"
+                v-if="task.Trigger == 2"
+              >
                 <label>Dates</label>
                 <ul class="list-group">
                   <li
                     class="list-group-item"
                     v-for="item in atDates"
-                    v-bind:key="item.Id"
+                    :key="item.Id"
                   >
                     {{ item.At }}
                     <button
                       class="btn btn-danger btn-small"
-                      v-on:click="deleteAtDate(item)"
+                      @click="deleteAtDate(item)"
                     >
                       x
                     </button>
@@ -116,12 +154,12 @@
                     type="datetime-local"
                     v-model="atDate"
                     class="form-control"
-                  />
+                  >
                   <div class="input-group-append">
                     <button
                       class="btn btn-success"
                       :disabled="atDate == ''"
-                      v-on:click="addAtDate()"
+                      @click="addAtDate()"
                     >
                       +
                     </button>
@@ -139,8 +177,8 @@
                   >
                     <option
                       v-for="option in workqueues"
-                      v-bind:key="option.Id"
-                      v-bind:value="option.Id"
+                      :key="option.Id"
+                      :value="option.Id"
                     >
                       {{ option.Name }}
                     </option>
@@ -155,7 +193,7 @@
                     placeholder="Scaling limit (1 at least)"
                     v-model="task.ScaleLimit"
                     required="required"
-                  />
+                  >
                 </div>
                 <div class="form-group">
                   <label for="scaleThreshold">Scalethreshold</label>
@@ -166,10 +204,10 @@
                     placeholder="Scaling threshold (1 at least)"
                     v-model="task.ScaleThreshold"
                     required="required"
-                  />
+                  >
                 </div>
               </div>
-              <hr />
+              <hr>
               <div class="form-group">
                 <label for="launchSelect">Launch</label>
                 <select
@@ -177,13 +215,15 @@
                   v-model="task.Launch"
                   id="launchSelect"
                 >
-                  <option value="">-- None</option>
+                  <option value="">
+                    -- None
+                  </option>
                   <option
                     v-for="option in all_workblocks.filter(
                       (a) => a.Intention == 1
                     )"
-                    v-bind:key="option.WorkblockId"
-                    v-bind:value="option.WorkblockId"
+                    :key="option.WorkblockId"
+                    :value="option.WorkblockId"
                   >
                     {{ option.Name }}
                   </option>
@@ -191,14 +231,20 @@
               </div>
               <div class="form-group">
                 <label for="runSelect">Run</label>
-                <select class="form-control" v-model="task.Run" id="runSelect">
-                  <option value="">-- None</option>
+                <select
+                  class="form-control"
+                  v-model="task.Run"
+                  id="runSelect"
+                >
+                  <option value="">
+                    -- None
+                  </option>
                   <option
                     v-for="option in all_workblocks.filter(
                       (a) => a.Intention == 2
                     )"
-                    v-bind:key="option.WorkblockId"
-                    v-bind:value="option.WorkblockId"
+                    :key="option.WorkblockId"
+                    :value="option.WorkblockId"
                   >
                     {{ option.Name }}
                   </option>
@@ -211,13 +257,15 @@
                   v-model="task.Complete"
                   id="completeSelect"
                 >
-                  <option value="">-- None</option>
+                  <option value="">
+                    -- None
+                  </option>
                   <option
                     v-for="option in all_workblocks.filter(
                       (a) => a.Intention == 3
                     )"
-                    v-bind:key="option.WorkblockId"
-                    v-bind:value="option.WorkblockId"
+                    :key="option.WorkblockId"
+                    :value="option.WorkblockId"
                   >
                     {{ option.Name }}
                   </option>
@@ -230,13 +278,15 @@
                   v-model="task.Fail"
                   id="failSelect"
                 >
-                  <option value="">-- None</option>
+                  <option value="">
+                    -- None
+                  </option>
                   <option
                     v-for="option in all_workblocks.filter(
                       (a) => a.Intention == 4
                     )"
-                    v-bind:key="option.WorkblockId"
-                    v-bind:value="option.WorkblockId"
+                    :key="option.WorkblockId"
+                    :value="option.WorkblockId"
                   >
                     {{ option.Name }}
                   </option>
@@ -248,20 +298,21 @@
                     type="submit"
                     class="btn btn-primary"
                     value="Save"
-                    v-on:click="submit($event)"
-                  />
+                    @click="submit($event)"
+                  >
                   &nbsp;
                   <router-link
                     :to="{ name: 'tasks-overview' }"
                     class="btn btn-secondary"
-                    >Cancel</router-link
                   >
+                    Cancel
+                  </router-link>
                 </div>
                 <div class="col-4 text-right">
                   <button
                     class="btn btn-danger"
                     value="delete"
-                    v-on:click="delete_task($event)"
+                    @click="delete_task($event)"
                   >
                     Delete
                   </button>
@@ -284,7 +335,22 @@ export default {
     return {
       atDate: "",
       atDates: [],
-      task: {},
+      task: {
+        TaskId: null,
+        Name: "",
+        Enabled: false,
+        Comment: "",
+        Priority: 0,
+        Trigger: 0,
+        Cron: null,
+        Workqueue: null,
+        ScaleLimit: 1,
+        ScaleThreshold: 1,
+        Launch: null,
+        Run: null,
+        Complete: null,
+        Fail: null
+      },
       ready: false,
       workblocks: [],
       trigger_options: [
@@ -319,7 +385,7 @@ export default {
     schedulerservice
       .get("Task/" + this.id)
       .then((result) => {
-        this.task = result.data;
+        Object.assign(this.task, result.data);
       })
       .catch(() => {
         this.$router.push({ name: "tasks-overview" });

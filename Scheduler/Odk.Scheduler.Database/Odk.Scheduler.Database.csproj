@@ -68,6 +68,7 @@
     <Compile Include="Models\SessionIncident.cs" />
     <Compile Include="Models\SessionState.cs" />
     <Compile Include="Models\Task.cs" />
+    <Compile Include="Models\TaskPriority.cs" />
     <Compile Include="Models\Trigger.cs" />
     <Compile Include="Models\Workblock.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

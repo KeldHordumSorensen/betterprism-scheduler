@@ -29,6 +29,7 @@ namespace Odk.Scheduler.Database.Models
         public DateTime? Created { get; set; }
         public DateTime? Dispatched { get; set; }
         public DateTime? Closed { get; set; }
+        public TaskPriority Priority { get; set; }
 
         public bool IsInARunnableState()
         {
